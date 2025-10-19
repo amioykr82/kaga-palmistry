@@ -1,0 +1,7 @@
+{
+  "name": " Kagabhushundi Palmistry",
+  "description": "An elegant, mystical, and modern palmistry app that uses your device's camera to capture your palm and provide personalized readings and horoscope integrations. Your destiny, unveiled.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

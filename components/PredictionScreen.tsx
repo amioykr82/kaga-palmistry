@@ -1,0 +1,127 @@
+
+import React, { useState } from 'react';
+import { Predictions } from '../services/geminiService';
+import { KagaAvatar } from '../constants';
+
+interface PredictionScreenProps {
+  predictions: Predictions;
+  onStartChat: () => void;
+  onRestart: () => void;
+}
+
+type Tab = 'today' | 'tomorrow' | 'weekly' | 'monthly';
+
+const PredictionScreen: React.FC<PredictionScreenProps> = ({ predictions, onStartChat, onRestart }) => {
+  const [activeTab, setActiveTab] = useState<Tab>('today');
+
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'today':
+        return predictions.today;
+      case 'tomorrow':
+        return predictions.tomorrow;
+      case 'weekly':
+        return predictions.weekly;
+      case 'monthly':
+        return predictions.monthly;
+      default:
+        return '';
+    }
+  };
+
+  const TabButton: React.FC<{ tab: Tab; label: string }> = ({ tab, label }) => (
+    <button
+      onClick={() => setActiveTab(tab)}
+      className={`flex-1 py-3 px-2 text-sm font-bold transition-colors duration-300 ${
+        activeTab === tab 
+          ? 'bg-amber-400 text-indigo-900 border-b-4 border-amber-500' 
+          : 'text-amber-200/70 hover:text-amber-200 bg-transparent border-b-2 border-transparent hover:border-amber-300/30'
+      }`}
+    >
+      {label}
+    </button>
+  );
+
+  return (
+    <div className="flex flex-col h-full animate-fade-in w-full bg-gradient-to-b from-[#0a0c27] via-[#1a1a3b] to-[#0a0c27]">
+        {/* Header with Kaga */}
+        <header className="text-center py-8 px-6 border-b border-amber-300/20 flex-shrink-0 bg-gradient-to-b from-indigo-950/50 to-transparent">
+            <div className="flex items-center justify-center gap-6 mb-4">
+                <div className="w-20 h-20 md:w-24 md:h-24">
+                    <div className="w-full h-full rounded-full overflow-hidden border-4 border-amber-400 flex-shrink-0 bg-gradient-to-br from-indigo-900 via-purple-800 to-indigo-900 shadow-lg relative">
+                      <div className="absolute inset-0 bg-gradient-to-br from-amber-400/20 to-transparent"></div>
+                      <div className="w-full h-full flex items-center justify-center text-amber-300 font-bold text-4xl md:text-5xl font-cinzel relative z-10">
+                        K
+                      </div>
+                      <div className="absolute inset-0 border-2 border-amber-400/30 rounded-full animate-pulse"></div>
+                    </div>
+                </div>
+                <div className="text-left">
+                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-cinzel text-amber-300">Kaga's Reading</h2>
+                    <p className="text-indigo-300 text-lg md:text-xl">Master Palmist & Seer</p>
+                </div>
+            </div>
+            <p className="text-amber-200/80 mt-3 text-base md:text-lg italic">Your palm reveals the map of your destiny</p>
+        </header>
+        
+        {/* Main Content */}
+        <main className="flex-grow p-6 md:p-10 lg:p-12 overflow-y-auto">
+            <div className="max-w-6xl mx-auto">
+                {/* Tabs */}
+                <div className="flex gap-2 mb-8 bg-slate-900/50 rounded-lg p-2 border border-amber-300/20">
+                    <TabButton tab="today" label="Today" />
+                    <TabButton tab="tomorrow" label="Tomorrow" />
+                    <TabButton tab="weekly" label="This Week" />
+                    <TabButton tab="monthly" label="This Month" />
+                </div>
+                
+                {/* Content Card */}
+                <div className="bg-gradient-to-br from-slate-800/80 to-indigo-900/40 rounded-2xl border-2 border-amber-300/30 shadow-2xl overflow-hidden">
+                    <div className="bg-gradient-to-r from-amber-500/20 to-purple-500/20 px-8 py-5 border-b border-amber-300/30">
+                        <h3 className="text-amber-200 font-semibold text-xl md:text-2xl">
+                            {activeTab === 'today' && '🌅 Today\'s Guidance'}
+                            {activeTab === 'tomorrow' && '🌄 Tomorrow\'s Path'}
+                            {activeTab === 'weekly' && '📅 This Week\'s Journey'}
+                            {activeTab === 'monthly' && '🌙 This Month\'s Destiny'}
+                        </h3>
+                    </div>
+                    <div className="p-10 md:p-12 min-h-[300px]">
+                        <div className="prose prose-invert prose-lg max-w-none">
+                            <p className="text-gray-200 text-lg md:text-xl leading-relaxed animate-fade-in-fast whitespace-pre-wrap">
+                                {renderContent()}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Info Box */}
+                <div className="mt-8 p-6 bg-purple-900/20 rounded-lg border border-purple-500/30">
+                    <p className="text-purple-200 text-base md:text-lg text-center">
+                        💬 Have questions about your reading? Chat with Kaga for personalized guidance
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        {/* Footer */}
+        <footer className="p-8 border-t border-amber-300/20 flex-shrink-0 bg-gradient-to-t from-indigo-950/50 to-transparent">
+            <div className="max-w-6xl mx-auto flex flex-col items-center space-y-5">
+                 <button
+                    onClick={onStartChat}
+                    className="w-full max-w-2xl px-12 py-5 bg-gradient-to-r from-amber-500 to-amber-400 text-indigo-950 font-bold text-xl rounded-full hover:from-amber-400 hover:to-amber-300 transition-all duration-300 transform hover:scale-105 shadow-xl shadow-amber-500/30"
+                    >
+                    💬 Ask Kaga Your Questions
+                </button>
+                <button 
+                    onClick={onRestart} 
+                    className="text-base text-gray-400 hover:text-amber-300 transition-colors underline"
+                >
+                    ↻ Start a New Palm Reading
+                </button>
+            </div>
+        </footer>
+    </div>
+  );
+};
+
+export default PredictionScreen;
